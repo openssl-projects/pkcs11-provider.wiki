@@ -50,6 +50,33 @@ Example:
 ```pkcs11-module-allow-export = 1```
 (This disallows export of public keys)
 
+## pkcs11-module-login-behavior
+Whether the pkcs11 provider will attempt to login to the token when a public key is being requested.
+Three options are available:
+* auto: Try without but fallback to login behavior if no keys are found
+* always: Always login before trying to load public keys (this is required by some HSMs)
+* never: Never login for public keys
+
+Default: "auto"
+
+Example:
+
+```pkcs11-module-login-behavior = always```
+(Always tries to login before loading public keys)
+
+## pkcs11-module-load-behavior
+Whether the pkcs11-provider immediately loads an initializes the pkcs11 module as soon as OpenSSL loads the provider (generally at application startup), or defer initialization until the first time a pkcs11 key is loaded (or some other operation explicitly requiring the pkcs11 provider is requested).
+Only one option is available
+* early: Loads the pkcs11 module immediately
+
+Default: unset
+(Loads only at first use)
+
+Example:
+
+```pkcs11-module-load-behavior = early```
+(Loads pkcs11 module immediately at application startup)
+
 
 # Environment variables recognized by the pkcs11-provider
 
