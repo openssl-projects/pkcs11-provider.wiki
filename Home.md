@@ -52,6 +52,7 @@ Example:
 
 ## pkcs11-module-login-behavior
 Whether the pkcs11 provider will attempt to login to the token when a public key is being requested.
+
 Three options are available:
 * auto: Try without but fallback to login behavior if no keys are found
 * always: Always login before trying to load public keys (this is required by some HSMs)
@@ -66,7 +67,8 @@ Example:
 
 ## pkcs11-module-load-behavior
 Whether the pkcs11-provider immediately loads an initializes the pkcs11 module as soon as OpenSSL loads the provider (generally at application startup), or defer initialization until the first time a pkcs11 key is loaded (or some other operation explicitly requiring the pkcs11 provider is requested).
-Only one option is available
+
+Only one option is available:
 * early: Loads the pkcs11 module immediately
 
 Default: unset
@@ -79,7 +81,8 @@ Example:
 
 ## pkcs11-module-cache-pins
 Whether the pkcs11-provider should cache a pin entered interactively. This is useful to allow starting a service and providing the pin only manually, yet let the service perform multiple logins as needed, for example after forking.
-Only one option is available currently
+
+Only one option is currently available:
 * cache: Caches the PIN
 
 Default: unset
@@ -93,6 +96,7 @@ Example:
 ## pkcs11-module-cache-keys
 Whether the pkcs11-provider should ask the token to cache token keys in the session. This is used in some tokens as a performance optimizations. For example software tokens that store keys encrypted can keep a copy of the key in the session to speed up access.
 Or Networked HSMs that allow exporting key material can cache the key in the session instead of re-requesting it over the network.
+
 Two options are available:
 * true
 * false
