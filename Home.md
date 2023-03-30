@@ -77,6 +77,34 @@ Example:
 ```pkcs11-module-load-behavior = early```
 (Loads pkcs11 module immediately at application startup)
 
+## pkcs11-module-cache-pins
+Whether the pkcs11-provider should cache a pin entered interactively. This is useful to allow starting a service and providing the pin only manually, yet let the service perform multiple logins as needed, for example after forking.
+Only one option is available currently
+* cache: Caches the PIN
+
+Default: unset
+(No caching)
+
+Example:
+
+```pkcs11-module-cache-pins = cache```
+(Will cache a pin that has been entered manually)
+
+## pkcs11-module-cache-keys
+Whether the pkcs11-provider should ask the token to cache token keys in the session. This is used in some tokens as a performance optimizations. For example software tokens that store keys encrypted can keep a copy of the key in the session to speed up access.
+Or Networked HSMs that allow exporting key material can cache the key in the session instead of re-requesting it over the network.
+Two options are available:
+* true
+* false
+
+Default: true
+(Note: if the token does not support session caching, then caching will be auto-disabled after the first attempt)
+
+Example:
+
+```pkcs11-module-cache-keys = false```
+(Disable any attempt of caching keys in the session)
+
 
 # Environment variables recognized by the pkcs11-provider
 
