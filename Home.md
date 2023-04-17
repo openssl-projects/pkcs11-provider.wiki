@@ -109,6 +109,20 @@ Example:
 ```pkcs11-module-cache-keys = false```
 (Disable any attempt of caching keys in the session)
 
+## pkcs11-module-quirks
+Workarounds that may be needed to deal with some tokens and cannot be autodetcted yet are not appropriate defaults.
+
+The only quirk currently implemented is "no-deinit"
+It prevent de-initing when OpenSSL winds down the provider.
+NOTE this option may leak memory and may cause some modules to misbehaves if the application intentionally unloads and reloads them.
+
+Default: none
+
+Example:
+
+```pkcs11-module-quirks = no-deinit```
+(Disables deinitialization)
+
 
 # Environment variables recognized by the pkcs11-provider
 
