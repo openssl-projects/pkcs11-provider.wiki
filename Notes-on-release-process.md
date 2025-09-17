@@ -1,3 +1,5 @@
+NOTE: Before the next release reconcile meson version (currently 1.1) with tagging (currently 1.1.0) so that tarball versions and tags match. 
+
 Create release commit:
 ```
 git checkout main
